@@ -1,0 +1,523 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "yoga_verify|en"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -16
+      ],
+      "id": "29f8ba59-5b1f-4d78-8de3-fd04b049a703",
+      "name": "Send template",
+      "webhookId": "1d1ad6ac-3021-49cb-abcc-0a6f8f8b712c",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].text.body }}",
+                    "rightValue": "verify",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "4ee31576-126a-49d6-8eea-eb23211d896c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        768,
+        -16
+      ],
+      "id": "745abe85-5c2b-4674-94cb-a5df12bac823",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "yoga_verify2|en"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        112
+      ],
+      "id": "0beb2e1a-c830-4460-a842-fa70a2705746",
+      "name": "Send template1",
+      "webhookId": "1d1ad6ac-3021-49cb-abcc-0a6f8f8b712c",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].button.text }}",
+                    "rightValue": "Click here for Step 2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "30fb60b4-b1ab-4a81-b6d4-bb571c4b1c40"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        768,
+        112
+      ],
+      "id": "0e38561d-9d0f-4587-9478-bcf2e1456a4d",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "yoga_welcome_session|en",
+        "components": {
+          "component": [
+            {
+              "bodyParameters": {
+                "parameter": [
+                  {
+                    "text": "Date"
+                  },
+                  {
+                    "text": "Time"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        256
+      ],
+      "id": "2d4f01c1-7b80-428f-aba2-7caf9252d317",
+      "name": "Send template2",
+      "webhookId": "1d1ad6ac-3021-49cb-abcc-0a6f8f8b712c",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].button.text }}",
+                    "rightValue": "Click here for Step 3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0e640a52-e956-4023-a85b-222b9d018314"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        768,
+        256
+      ],
+      "id": "48375711-6ff5-4872-a3ff-c2a85dbc5564",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "link_share|en"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        400
+      ],
+      "id": "e66bf3d4-b413-48d9-86ca-dc861dd56ebf",
+      "name": "Send template3",
+      "webhookId": "d854e7c0-598d-45c2-a9e7-f1ff12dac8bb",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].button.text }}",
+                    "rightValue": "Yes , Understood",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e66583e0-fea5-4a8f-b942-5a6b4df190f0"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        768,
+        400
+      ],
+      "id": "17854394-cd1c-4263-a409-5825385a9462",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "session_reminder|en"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        576
+      ],
+      "id": "17b084c2-9214-4f2e-b78f-a401ef370c01",
+      "name": "Send template4",
+      "webhookId": "d854e7c0-598d-45c2-a9e7-f1ff12dac8bb",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "2025-10-26T18:30:30"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        768,
+        576
+      ],
+      "id": "5d7eb13b-f33f-4ba3-aae6-ba7d8ce4b226",
+      "name": "Wait",
+      "webhookId": "c63b1339-8761-4095-9063-5db8894ab5c9"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        576
+      ],
+      "id": "0c59f35a-4dc4-4b43-9450-28053615ae69",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18,
+              "triggerAtMinute": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        704
+      ],
+      "id": "8c9b116f-883f-40d0-a114-2e6dcdccff4e",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "2025-10-26T18:04:30"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        768,
+        704
+      ],
+      "id": "3610ee01-0513-43e3-a91c-2c30f1d36e17",
+      "name": "Wait1",
+      "webhookId": "54572157-0f92-4ed6-876b-c60614ff7dd9"
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "772394605963066",
+        "recipientPhoneNumber": "+918369767070",
+        "template": "evening_batch|en"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        704
+      ],
+      "id": "f5775efe-8d44-47c7-a26b-909fecf7073f",
+      "name": "Send template5",
+      "webhookId": "ba93df7c-6505-451e-bd9a-bc22c0b644d6",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "G1OruyL8NNR0iDov",
+          "name": "WhatsApp account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-register",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        256
+      ],
+      "id": "0c01dbe8-a348-45cb-83a9-f23156c63716",
+      "name": "Webhook",
+      "webhookId": "206079da-11c1-48ce-a4ee-90a4a0367bcd"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send template1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Send template2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Send template3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send template4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Send template5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "66561c02-b377-47e8-afaa-e7b64d262ee9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5d21680f8a73b864320ca482a02b625eb47c71e48c115704787a3d213d40131b"
+  },
+  "id": "oBLwrDySEdrNbNu0",
+  "tags": []
+}
